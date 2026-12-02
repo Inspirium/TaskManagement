@@ -108,8 +108,8 @@ class DepartmentController extends Controller {
 		$task->status = 'new';
 		$task->assigner()->associate(Auth::user());
 		$assignee = Employee::find($request->input('task.employees')[0]['id']);
-		$task->order = $assignee->tasks->count() + 1;
-		$task->new_order = $assignee->tasks->count() + 1;
+		$task->order = $assignee->tasks()->count() + 1;
+		$task->new_order = $assignee->tasks()->count() + 1;
 		$task->related_link = '/tasks/department/' . $employee->department_id . '/#employee-'.$employee->id;
 		$task->assignee()->associate($assignee);
 		$task->department_id = $assignee->department_id;

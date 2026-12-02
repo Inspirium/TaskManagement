@@ -65,8 +65,8 @@ class TaskController extends Controller {
 		else {
 			$assignee = Auth::user();
 		}
-		$task->order = $assignee->tasks->count() + 1;
-		$task->new_order = $assignee->tasks->count() + 1;
+		$task->order = $assignee->tasks()->count() + 1;
+		$task->new_order = $assignee->tasks()->count() + 1;
 		$task->assignee()->associate($assignee);
 		$task->department_id = $assignee->department_id;
 		$task->save();
@@ -103,8 +103,8 @@ class TaskController extends Controller {
 	public function reassignTask(Request $request, $id) {
 		$task = Task::find($id);
 		$assignee = Employee::find($request->input('employees')[0]['id']);
-		$task->order = $assignee->tasks->count()+1;
-		$task->new_order = $assignee->tasks->count() + 1;
+		$task->order = $assignee->tasks()->count()+1;
+		$task->new_order = $assignee->tasks()->count() + 1;
 		$task->thread->users()->syncWithoutDetaching($assignee->id);
 		$task->assignee()->associate($assignee);
 		$task->save();
